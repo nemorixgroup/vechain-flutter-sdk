@@ -52,7 +52,7 @@ especificaciones oficiales) está documentada en
 ```yaml
 # pubspec.yaml
 dependencies:
-  vechain_flutter_sdk: ^0.0.7-dev
+  vechain_flutter_sdk: ^0.0.8-dev
 ```
 
 ```bash
@@ -187,6 +187,20 @@ final signer = account0.keyPair; // VeChainKeyPair, listo para firmar
 // que solo necesita recibir fondos.
 final watcher = VeChainHDKey.fromPublicKey(root.publicKey, root.chainCode);
 print(watcher.deriveChild(0).address == account0.address); // true
+```
+
+```dart
+// Un keystore guarda una llave privada cifrada con una contraseña (el
+// formato Web3 Secret Storage que usa VeChain: scrypt + AES-128-CTR).
+// El cifrado y el descifrado ejecutan scrypt en un isolate aparte, así
+// que la UI sigue respondiendo. Las contraseñas deben ser ASCII, para
+// que el keystore se abra igual en cualquier wallet.
+final keystore = await VeChainKeystore.encrypt(signer, 'my password');
+final json = keystore.toJsonString(); // guarda esto, nunca la llave en claro
+
+final restored = VeChainKeystore.parse(json);
+final unlocked = await restored.decrypt('my password'); // VeChainKeyPair
+print(unlocked.address == signer.address); // true
 ```
 
 ## Redes

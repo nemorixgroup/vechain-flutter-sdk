@@ -10,6 +10,66 @@ and closes with a consolidation release. Phase 1 runs from `0.0.1-dev`
 and closes at `0.1.0-dev`; Phase 2 starts at `0.1.1-dev` and closes at
 `0.2.0-dev`, and so on.
 
+## 0.0.8-dev
+
+Phase 1 in progress: password-encrypted keystores (Web3 Secret
+Storage, version 3).
+
+### Added
+
+- `VeChainKeystore.encrypt`, which encrypts a `VeChainKeyPair` with
+  scrypt (`N = 131072`, `r = 8`, `p = 1`, the official VeChain SDK
+  values), AES-128-CTR, a random 32-byte salt, a random 16-byte IV and
+  a random UUID v4
+- `VeChainKeystore.decrypt`, which returns the `VeChainKeyPair`, and
+  accepts scrypt and PBKDF2 (`hmac-sha256`) keystores
+- `VeChainKeystore.parse`, `fromJson`, `toJson`, `toJsonString` and
+  `isValid`
+- `VeChainKeystore` getters for `id`, `address` (optional in the
+  format) and `kdf`
+- `VeChainKeystoreException` for malformed or unsupported keystores,
+  unsafe KDF parameters, non-ASCII passwords, wrong passwords and
+  address mismatches
+- 47 unit tests, including the go-ethereum keystore test vectors
+  (PBKDF2, scrypt, and the 31 and 30-byte keys) and a byte-by-byte
+  vector with the official VeChain parameters
+- Example: `example/phase1/keystore_example.dart`
+
+### Design Decisions
+
+- `encrypt` and `decrypt` are asynchronous and run the key derivation
+  in a separate isolate (`Isolate.run`), so scrypt does not freeze a
+  Flutter UI
+- Only ASCII passwords are accepted: the official SDK documents NFKC,
+  its experimental mode uses NFC and go-ethereum does not normalize,
+  and only ASCII gives the same bytes in all three
+- Decryption also accepts PBKDF2, which the specification requires
+  from every compliant implementation; encryption always uses scrypt
+  with the official parameters
+- Decryption rejects KDF parameters that need more than 256 MiB of
+  memory, more than 16 scrypt lanes or more than 1,048,576 PBKDF2
+  iterations, so a malicious keystore cannot exhaust the device
+- The MAC is compared in constant time, the decrypted key must be a
+  valid 32-byte key (the 31 and 30-byte go-ethereum vectors are
+  rejected), and an address in the keystore must match the decrypted
+  key
+- The address is written in lowercase without `0x`, as go-ethereum
+  does
+- The scrypt test vector published on ethereum.org is not used: its
+  listed derived key does not match its own parameters; the original
+  vector from go-ethereum is used instead
+- Temporary buffers are overwritten with zeros after use, as best
+  effort, since Dart cannot guarantee that no other copy remains in
+  memory
+
+### Status
+
+Phase 1 in progress: every Phase 1 feature is complete (networks,
+hashing, keys and addresses, signatures, mnemonics, HD wallets and
+keystores).  
+Not ready for production use.  
+Next: Phase 1 closing audit (`0.1.0-dev`).
+
 ## 0.0.7-dev
 
 Phase 1 in progress: BIP-32 hierarchical deterministic (HD) wallets.

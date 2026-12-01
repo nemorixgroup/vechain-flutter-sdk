@@ -30,6 +30,7 @@ import 'phase1/keypair_example.dart';
 import 'phase1/mnemonic_example.dart';
 import 'phase1/network_example.dart';
 import 'phase1/signature_example.dart';
+import 'phase1/keystore_example.dart';
 
 Future<void> main() async {
   // Phase 1 - Foundations
@@ -57,4 +58,8 @@ Future<void> main() async {
   print('');
   print('--- 0.0.7-dev: HD wallet (BIP-32) ---');
   hdWalletExample();
+
+  print('');
+  print('--- 0.0.8-dev: Keystore (Web3 Secret Storage) ---');
+  await keystoreExample();
 }
