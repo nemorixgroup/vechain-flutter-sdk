@@ -50,7 +50,7 @@ in [docs-sdk/](https://github.com/nemorixgroup/VeChain-Knowledge-Base/tree/main/
 ```yaml
 # pubspec.yaml
 dependencies:
-  vechain_flutter_sdk: ^0.0.7-dev
+  vechain_flutter_sdk: ^0.0.8-dev
 ```
 
 ```bash
@@ -179,6 +179,20 @@ final signer = account0.keyPair; // VeChainKeyPair, ready to sign
 // needs to receive funds.
 final watcher = VeChainHDKey.fromPublicKey(root.publicKey, root.chainCode);
 print(watcher.deriveChild(0).address == account0.address); // true
+```
+
+```dart
+// A keystore stores a private key encrypted with a password (the
+// Web3 Secret Storage format VeChain uses: scrypt + AES-128-CTR).
+// Encryption and decryption run scrypt in a separate isolate, so the
+// UI keeps responding. Passwords must be ASCII, so the keystore opens
+// the same way in every wallet.
+final keystore = await VeChainKeystore.encrypt(signer, 'my password');
+final json = keystore.toJsonString(); // store this, never the plain key
+
+final restored = VeChainKeystore.parse(json);
+final unlocked = await restored.decrypt('my password'); // VeChainKeyPair
+print(unlocked.address == signer.address); // true
 ```
 
 ## Networks
