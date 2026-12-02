@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:meta/meta.dart';
 import 'package:pointycastle/api.dart';
 import 'package:pointycastle/digests/sha512.dart';
 import 'package:pointycastle/ecc/api.dart';
@@ -59,6 +60,7 @@ import 'package:vechain_flutter_sdk/src/mnemonic/vechain_mnemonic.dart';
 /// See:
 /// - https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki
 /// - https://github.com/vechain/vechain-sdk-js/blob/main/packages/core/src/hdkey/HDKey.ts
+@immutable
 class VeChainHDKey {
   VeChainHDKey._({
     required Uint8List? privateKey,
@@ -68,7 +70,9 @@ class VeChainHDKey {
     required this.index,
   })  : _privateKey = privateKey,
         _publicKey = publicKey,
-        _chainCode = chainCode;
+        _chainCode = chainCode,
+        // Hashed once when the node is built, not on every read.
+        address = VeChainAddress.fromPublicKey(publicKey);
 
   /// Creates the master node (`m`) from a BIP-32 [seed] of 16 to 64
   /// bytes, such as the 64-byte seed of a [VeChainMnemonic].
@@ -145,12 +149,8 @@ class VeChainHDKey {
     Uint8List chainCode,
   ) {
     _requireChainCode(chainCode);
-    if (!VeChainSecp256k1.isValidPrivateKey(privateKey)) {
-      throw const VeChainCryptoException(
-        'Invalid private key: expected 32 bytes representing an integer '
-        'between 1 and the secp256k1 curve order minus 1.',
-      );
-    }
+    // The shared secp256k1 check (and its message) runs when the public
+    // key is derived, before the node is built.
     return VeChainHDKey._withPrivateKey(
       privateKey: Uint8List.fromList(privateKey),
       chainCode: Uint8List.fromList(chainCode),
@@ -266,7 +266,7 @@ class VeChainHDKey {
   bool get isWatchOnly => _privateKey == null;
 
   /// The account address of this node.
-  VeChainAddress get address => VeChainAddress.fromPublicKey(_publicKey);
+  final VeChainAddress address;
 
   /// The key pair of this node, to sign with it.
   ///
