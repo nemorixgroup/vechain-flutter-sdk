@@ -7,17 +7,18 @@
 ///
 /// // Full technical decisions:
 /// https://github.com/nemorixgroup/VeChain-Knowledge-Base/tree/main/docs-sdk/phase-1/network-configuration
+
+library;
+
 import 'package:vechain_flutter_sdk/vechain_flutter_sdk.dart';
 
 void networkConfigurationExample() {
   // The three official networks are predefined, ready to use.
-  for (final network in [
+  [
     VeChainNetwork.mainnet,
     VeChainNetwork.testnet,
     VeChainNetwork.solo,
-  ]) {
-    print(network);
-  }
+  ].forEach(print);
 
   // The chain tag is derived from the genesis ID, never stored apart,
   // so the two can never disagree.

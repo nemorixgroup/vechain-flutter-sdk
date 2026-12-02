@@ -7,6 +7,8 @@
 ///
 /// // Full technical decisions:
 /// https://github.com/nemorixgroup/VeChain-Knowledge-Base/tree/main/docs-sdk/phase-1/keystore
+library;
+
 import 'package:vechain_flutter_sdk/vechain_flutter_sdk.dart';
 
 Future<void> keystoreExample() async {
