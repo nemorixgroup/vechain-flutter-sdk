@@ -59,8 +59,6 @@ flutter pub get
 
 ## Quick Start
 
-## Quick Start
-
 ```dart
 import 'dart:convert';
 import 'dart:typed_data';
