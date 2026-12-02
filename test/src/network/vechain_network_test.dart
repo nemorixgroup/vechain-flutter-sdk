@@ -281,6 +281,43 @@ void main() {
         _throwsNetworkException('Invalid node URL'),
       );
     });
+
+    test('throws on a node URL with a query string', () {
+      expect(
+        () => VeChainNetwork.custom(
+          name: 'query',
+          genesisId: _mainnetGenesisId,
+          nodeUrl: 'https://my-node.example.com?key=abc',
+        ),
+        _throwsNetworkException('query strings and fragments are not allowed'),
+      );
+    });
+
+    test('throws on a node URL with a fragment', () {
+      expect(
+        () => VeChainNetwork.custom(
+          name: 'fragment',
+          genesisId: _mainnetGenesisId,
+          nodeUrl: 'https://my-node.example.com#main',
+        ),
+        _throwsNetworkException('query strings and fragments are not allowed'),
+      );
+    });
+
+    test('throws on a node URL with credentials, without echoing them', () {
+      expect(
+        () => VeChainNetwork.custom(
+          name: 'credentials',
+          genesisId: _mainnetGenesisId,
+          nodeUrl: 'https://user:secret@my-node.example.com',
+        ),
+        throwsA(
+          isA<VeChainNetworkException>()
+              .having((e) => e.message, 'message', contains('credentials'))
+              .having((e) => e.message, 'message', isNot(contains('secret'))),
+        ),
+      );
+    });
   });
 
   group('VeChainNetwork.toString', () {

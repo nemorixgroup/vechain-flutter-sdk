@@ -280,6 +280,16 @@ void main() {
       expect(keyPair.address.toString(), _addresses[0]);
       expect(keyPair.sign(hash).recoverAddress(hash), keyPair.address);
     });
+
+    test('address matches the public key and the key pair, computed once', () {
+      final node = VeChainHDKey.fromMnemonic(_mnemonic()).deriveChild(0);
+
+      expect(node.address, VeChainAddress.fromPublicKey(node.publicKey));
+      expect(node.address, node.keyPair.address);
+      // The same instance on every read: it is computed when the node is
+      // built, not recomputed by a getter.
+      expect(node.address, same(node.address));
+    });
   });
 
   group('VeChainHDKey paths and indexes', () {
