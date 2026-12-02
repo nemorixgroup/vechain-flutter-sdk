@@ -24,8 +24,8 @@ VeBetterDAO, todo en un paquete Dart nativo.
 
 | Fase | Foco | Versiones | Estado |
 |------|------|-----------|--------|
-| 1 | Fundamentos (redes, llaves, mnemónicos, HD wallet, keystore) | `0.1.x` | 🔄 En progreso |
-| 2 | Cliente Thor REST (cuentas, bloques, recibos, fees) | `0.2.x` | ⏳ Planificado |
+| 1 | Fundamentos (redes, llaves, mnemónicos, HD wallet, keystore) | `0.0.1-dev` a `0.1.0-dev` | ✅ Completada |
+| 2 | Cliente Thor REST (cuentas, bloques, recibos, fees) | `0.1.1-dev` a `0.2.0-dev` | 🔄 En progreso |
 | 3 | Transacciones (cláusulas, intrinsic gas, legacy y dynamic fee) | `0.3.x` | ⏳ Planificado |
 | 4 | Fee delegation (VIP-191, gas payer local y remoto) | `0.4.x` | ⏳ Planificado |
 | 5 | Contratos y tokens (ABI, ERC-20, eventos) | `0.5.x` | ⏳ Planificado |
@@ -52,7 +52,7 @@ especificaciones oficiales) está documentada en
 ```yaml
 # pubspec.yaml
 dependencies:
-  vechain_flutter_sdk: ^0.0.8-dev
+  vechain_flutter_sdk: ^0.1.0-dev
 ```
 
 ```bash

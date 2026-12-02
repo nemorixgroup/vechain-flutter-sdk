@@ -10,6 +10,63 @@ and closes with a consolidation release. Phase 1 runs from `0.0.1-dev`
 and closes at `0.1.0-dev`; Phase 2 starts at `0.1.1-dev` and closes at
 `0.2.0-dev`, and so on.
 
+## 0.1.0-dev
+
+Phase 1 closing audit: a review of every Phase 1 class for accuracy,
+edge cases, consistency and tooling. No new features.
+
+### Added
+
+- 4 unit tests: node URLs with a query string, a fragment or
+  credentials are rejected (and credentials are never echoed), and
+  `VeChainHDKey.address` matches its public key and key pair
+- `example/analysis_options.yaml`, so the examples are analyzed with
+  the package rules (only `print` is allowed)
+
+### Changed
+
+- `VeChainNetwork.custom` now rejects node URLs with a query string, a
+  fragment or credentials (`user:password@`), because request paths are
+  appended to the URL in Phase 2 and the URL may appear in logs; the
+  error for credentials never repeats the URL
+- `VeChainHDKey.address` is computed once, when the node is built,
+  instead of on every read
+- `VeChainHDKey.fromPrivateKey` uses the shared secp256k1 validation;
+  the exception type and message are unchanged
+- `VeChainKeyPair`, `VeChainMnemonic` and `VeChainHDKey` are now
+  annotated with `@immutable`, like the other Phase 1 classes
+- `flutter analyze` (pre_commit and CI) now covers `example/`
+
+### Fixed
+
+- An inaccurate comment in `VeChainKeystore.fromJson` about the
+  `Crypto` field
+- The roadmap version ranges in the README and README.es, which still
+  used the old `0.N.x` scheme
+- A duplicated `Quick Start` heading in the README
+- The import order of the example entry point and a few style issues
+  in the examples, found once they were analyzed
+
+### Design Decisions
+
+- Web is still not a declared platform. Every crypto and codec test
+  (94) passes on Chrome with the same official vectors, so pointycastle
+  behaves the same in JavaScript; the remaining work is the keystore,
+  which uses `Isolate.run` and a bitwise check that is limited to 32
+  bits in JavaScript. Web support will be revisited for the Phase 7
+  demo app
+- Dependency upgrades (`very_good_analysis` 11, `meta` 1.19) are left
+  for the start of Phase 2, to keep the audit free of lint churn
+
+### Status
+
+Phase 1 complete: networks, hashing, keys and addresses, signatures,
+mnemonics, HD wallets and keystores, audited and verified against
+official vectors.  
+Not ready for production use.  
+Next: Thor REST client, starting with the HTTP client analysis
+(`0.1.1-dev`).
+
 ## 0.0.8-dev
 
 Phase 1 in progress: password-encrypted keystores (Web3 Secret

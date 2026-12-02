@@ -24,8 +24,8 @@ all in one native Dart package.
 
 | Phase | Focus | Versions | Status |
 |-------|-------|----------|--------|
-| 1 | Foundations (networks, keys, mnemonics, HD wallet, keystore) | `0.1.x` | 🔄 In progress |
-| 2 | Thor REST client (accounts, blocks, receipts, fees) | `0.2.x` | ⏳ Planned |
+| 1 | Foundations (networks, keys, mnemonics, HD wallet, keystore) | `0.0.1-dev` to `0.1.0-dev` | ✅ Done |
+| 2 | Thor REST client (accounts, blocks, receipts, fees) | `0.1.1-dev` to `0.2.0-dev` | 🔄 In progress |
 | 3 | Transactions (clauses, intrinsic gas, legacy and dynamic fee) | `0.3.x` | ⏳ Planned |
 | 4 | Fee delegation (VIP-191, local and remote gas payer) | `0.4.x` | ⏳ Planned |
 | 5 | Contracts and tokens (ABI, ERC-20, events) | `0.5.x` | ⏳ Planned |
@@ -50,14 +50,12 @@ in [docs-sdk/](https://github.com/nemorixgroup/VeChain-Knowledge-Base/tree/main/
 ```yaml
 # pubspec.yaml
 dependencies:
-  vechain_flutter_sdk: ^0.0.8-dev
+  vechain_flutter_sdk: ^0.1.0-dev
 ```
 
 ```bash
 flutter pub get
 ```
-
-## Quick Start
 
 ## Quick Start
 

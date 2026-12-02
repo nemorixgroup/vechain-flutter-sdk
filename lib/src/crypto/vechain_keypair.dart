@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'dart:typed_data';
+import 'package:meta/meta.dart';
 
 import 'package:vechain_flutter_sdk/src/address/vechain_address.dart';
 import 'package:vechain_flutter_sdk/src/crypto/vechain_secp256k1.dart';
@@ -36,8 +37,9 @@ import 'package:vechain_flutter_sdk/src/exceptions/vechain_crypto_exception.dart
 /// ```
 ///
 /// See: https://github.com/vechain/vechain-sdk-js/blob/main/packages/core/src/secp256k1/Secp256k1.ts
+@immutable
 class VeChainKeyPair {
-  VeChainKeyPair._({
+  const VeChainKeyPair._({
     required Uint8List privateKey,
     required Uint8List publicKey,
     required Uint8List compressedPublicKey,

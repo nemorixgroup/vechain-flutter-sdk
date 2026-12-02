@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
+import 'package:meta/meta.dart';
 
 import 'package:pointycastle/digests/sha256.dart';
 import 'package:pointycastle/digests/sha512.dart';
@@ -54,8 +55,9 @@ import 'package:vechain_flutter_sdk/src/mnemonic/bip39_english_wordlist.dart';
 /// See:
 /// - https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
 /// - https://github.com/vechain/vechain-sdk-js/blob/main/packages/core/src/vcdm/Mnemonic.ts
+@immutable
 class VeChainMnemonic {
-  VeChainMnemonic._(this._words, this._entropy);
+  const VeChainMnemonic._(this._words, this._entropy);
 
   /// Creates the mnemonic that encodes [entropy]: 16, 20, 24, 28 or 32
   /// bytes, giving 12, 15, 18, 21 or 24 words.

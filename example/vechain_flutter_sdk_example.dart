@@ -16,8 +16,8 @@
 // https://github.com/nemorixgroup/vechain-flutter-sdk/blob/main/example/vechain_flutter_sdk_example.dart
 //
 // Planned phases:
-//   Phase 1 - Foundations (networks, keys, mnemonics, HD wallet, keystore) - CURRENT
-//   Phase 2 - Thor REST Client (accounts, blocks, receipts, fees)
+//   Phase 1 - Foundations (networks, keys, mnemonics, HD wallet, keystore) - DONE
+//   Phase 2 - Thor REST Client (accounts, blocks, receipts, fees) - NEXT
 //   Phase 3 - Transactions (clauses, intrinsic gas, legacy and dynamic fee)
 //   Phase 4 - Fee Delegation (VIP-191, local and remote gas payer)
 //   Phase 5 - Contracts and Tokens (ABI, ERC-20, events)
@@ -27,10 +27,10 @@
 import 'phase1/hash_example.dart';
 import 'phase1/hdkey_example.dart';
 import 'phase1/keypair_example.dart';
+import 'phase1/keystore_example.dart';
 import 'phase1/mnemonic_example.dart';
 import 'phase1/network_example.dart';
 import 'phase1/signature_example.dart';
-import 'phase1/keystore_example.dart';
 
 Future<void> main() async {
   // Phase 1 - Foundations

@@ -147,7 +147,7 @@ class VeChainKeystore {
     final address = _readAddress(json['address']);
 
     // ---- Cipher ----
-    // Version 1 files used "Crypto"; JSON decoders like Go's accept both.
+    // go-ethereum also reads "Crypto": Go's JSON decoder ignores case.
     final crypto = _readMap(json['crypto'] ?? json['Crypto'], 'crypto');
     if (_readString(crypto, 'cipher').toLowerCase() != cipher) {
       throw const VeChainKeystoreException(

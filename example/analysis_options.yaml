@@ -1,0 +1,8 @@
+# The examples print their results on purpose, so print is allowed
+# here; every other rule of the package applies.
+include: ../analysis_options.yaml
+
+linter:
+  rules:
+    avoid_print: false
+    

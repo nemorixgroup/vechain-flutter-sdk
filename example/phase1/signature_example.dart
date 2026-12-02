@@ -8,6 +8,8 @@
 ///
 /// // Full technical decisions:
 /// https://github.com/nemorixgroup/VeChain-Knowledge-Base/tree/main/docs-sdk/phase-1/signatures
+library;
+
 import 'dart:convert';
 import 'dart:typed_data';
 

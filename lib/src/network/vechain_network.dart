@@ -56,7 +56,8 @@ class VeChainNetwork {
   /// - [name] must not be empty; surrounding whitespace is removed.
   /// - [genesisId] must be `0x` followed by 64 hexadecimal characters
   ///   (32 bytes). It is normalized to lowercase.
-  /// - [nodeUrl] must be an absolute `http` or `https` URL with a host.
+  /// - [nodeUrl] must be an absolute `http` or `https` URL with a host,
+  ///   and no query string, fragment or credentials (`user:password@`).
   ///   Trailing slashes are removed, so request paths can be appended
   ///   consistently.
   ///
@@ -92,15 +93,33 @@ class VeChainNetwork {
       );
     }
 
-    // Accept only absolute http(s) URLs that name a host.
+    // Credentials are checked first, and the URL is never echoed for
+    // them: it may end up in logs and error reports.
     final trimmedUrl = nodeUrl.trim();
     final uri = Uri.tryParse(trimmedUrl);
+    if (uri != null && uri.userInfo.isNotEmpty) {
+      throw const VeChainNetworkException(
+        'Invalid node URL: credentials (user:password@) are not allowed, '
+        'because the URL may appear in logs.',
+      );
+    }
+
+    // Accept only absolute http(s) URLs that name a host.
     final isHttp =
         uri != null && (uri.scheme == 'http' || uri.scheme == 'https');
     if (!isHttp || uri.host.isEmpty) {
       throw VeChainNetworkException(
         'Invalid node URL "$nodeUrl": expected an absolute http or https '
         'URL with a host.',
+      );
+    }
+
+    // Request paths are appended to the URL, so it cannot end in a
+    // query or a fragment.
+    if (uri.hasQuery || uri.hasFragment) {
+      throw VeChainNetworkException(
+        'Invalid node URL "$nodeUrl": query strings and fragments are not '
+        'allowed, because request paths are appended to the URL.',
       );
     }
 
