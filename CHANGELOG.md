@@ -10,6 +10,61 @@ and closes with a consolidation release. Phase 1 runs from `0.0.1-dev`
 and closes at `0.1.0-dev`; Phase 2 starts at `0.1.1-dev` and closes at
 `0.2.0-dev`, and so on.
 
+## 0.1.1-dev
+
+Phase 2 starts: the base client for the REST API of a VeChainThor
+node.
+
+### Added
+
+- `VeChainThorClient`, built on `package:http`, with the node URL of a
+  `VeChainNetwork`, JSON encoding and decoding, and a 10 second default
+  timeout (as in the official VeChain SDK)
+- `get` and `post` low-level methods that return the decoded JSON
+  (`null` when the node reports a missing block or transaction)
+- `verifyNetwork`, which compares the node's genesis block ID with the
+  configured network
+- An optional `http.Client` in the constructor, so Flutter apps can
+  inject `cupertino_http` or `cronet_http`; `close` only closes a
+  client the SDK created
+- `VeChainThorException` with `VeChainThorErrorType` (`network`,
+  `timeout`, `http`, `invalidResponse`, `wrongNetwork`) and the HTTP
+  `statusCode` when the node answered
+- 24 unit tests (with `MockClient`, no network) and the first 6
+  integration tests, against the public testnet node
+- Example: `example/phase2/thor_client_example.dart`
+
+### Changed
+
+- New dependency: `http` `^1.6.0`
+- Minimum SDK raised to Dart 3.4 and Flutter 3.22, as required by
+  `http` 1.6.0
+- `very_good_analysis` upgraded to 11.1.0 (development only); the
+  package needed no changes
+
+### Design Decisions
+
+- `package:http` over `dio`: maintained by the Dart team, 4
+  dependencies instead of 7, `MockClient` included for tests, and
+  swappable native clients; interceptors and form data are not needed
+  for a JSON API
+- The timeout uses `Future.timeout` over the whole exchange and also
+  aborts the request (`AbortableRequest`), so it works with any client,
+  including injected ones that cannot abort
+- The node returns its errors as plain text with an HTTP status; the
+  text is kept in the message, shortened to 200 characters, and HTML
+  pages from proxies are left out, as the official SDK does
+- Socket errors are caught as `http.ClientException`, without
+  importing `dart:io`, so the client also works on the web
+- Integration tests run only locally (`pre_commit`); CI keeps running
+  the unit tests, so a public node outage cannot break it
+
+### Status
+
+Phase 2 in progress: the base Thor REST client is ready.  
+Not ready for production use.  
+Next: Accounts (`0.1.2-dev`).  
+
 ## 0.1.0-dev
 
 Phase 1 closing audit: a review of every Phase 1 class for accuracy,
