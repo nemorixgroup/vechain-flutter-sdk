@@ -31,6 +31,7 @@ import 'phase1/keystore_example.dart';
 import 'phase1/mnemonic_example.dart';
 import 'phase1/network_example.dart';
 import 'phase1/signature_example.dart';
+import 'phase2/thor_client_example.dart';
 
 Future<void> main() async {
   // Phase 1 - Foundations
@@ -62,4 +63,8 @@ Future<void> main() async {
   print('');
   print('--- 0.0.8-dev: Keystore (Web3 Secret Storage) ---');
   await keystoreExample();
+
+  print('');
+  print('--- 0.1.1-dev: Thor REST client ---');
+  await thorClientExample();
 }
