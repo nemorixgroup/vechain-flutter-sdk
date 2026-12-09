@@ -52,7 +52,7 @@ especificaciones oficiales) está documentada en
 ```yaml
 # pubspec.yaml
 dependencies:
-  vechain_flutter_sdk: ^0.1.0-dev
+  vechain_flutter_sdk: ^0.1.1-dev
 ```
 
 ```bash
@@ -201,6 +201,24 @@ final json = keystore.toJsonString(); // guarda esto, nunca la llave en claro
 final restored = VeChainKeystore.parse(json);
 final unlocked = await restored.decrypt('my password'); // VeChainKeyPair
 print(unlocked.address == signer.address); // true
+```
+
+```dart
+// Fase 2: un cliente para la API REST de un nodo. verifyNetwork()
+// revisa el bloque génesis del nodo, así una URL mal escrita nunca deja
+// a la app en la cadena equivocada. Cada falla es una
+// VeChainThorException con un tipo (network, timeout, http,
+// invalidResponse, wrongNetwork).
+final client = VeChainThorClient(VeChainNetwork.testnet); // timeout de 10 s
+try {
+  await client.verifyNetwork();
+  final best = await client.get('/blocks/best'); // JSON decodificado
+  print(best);
+} on VeChainThorException catch (e) {
+  print('${e.type.name}: ${e.message}');
+} finally {
+  client.close();
+}
 ```
 
 ## Redes

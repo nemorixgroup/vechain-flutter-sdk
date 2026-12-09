@@ -50,7 +50,7 @@ in [docs-sdk/](https://github.com/nemorixgroup/VeChain-Knowledge-Base/tree/main/
 ```yaml
 # pubspec.yaml
 dependencies:
-  vechain_flutter_sdk: ^0.1.0-dev
+  vechain_flutter_sdk: ^0.1.1-dev
 ```
 
 ```bash
@@ -191,6 +191,23 @@ final json = keystore.toJsonString(); // store this, never the plain key
 final restored = VeChainKeystore.parse(json);
 final unlocked = await restored.decrypt('my password'); // VeChainKeyPair
 print(unlocked.address == signer.address); // true
+```
+
+```dart
+// Phase 2: a client for a node's REST API. verifyNetwork() checks the
+// node's genesis block, so a mistyped URL can never put the app on the
+// wrong chain. Every failure is a VeChainThorException with a type
+// (network, timeout, http, invalidResponse, wrongNetwork).
+final client = VeChainThorClient(VeChainNetwork.testnet); // 10 s timeout
+try {
+  await client.verifyNetwork();
+  final best = await client.get('/blocks/best'); // decoded JSON
+  print(best);
+} on VeChainThorException catch (e) {
+  print('${e.type.name}: ${e.message}');
+} finally {
+  client.close();
+}
 ```
 
 ## Networks
