@@ -1,3 +1,6 @@
+// -------------------------------------
+// ignore_for_file: directives_ordering
+
 /// A native Flutter/Dart SDK for the VeChainThor blockchain.
 ///
 /// Pure Dart, no platform channels.
@@ -17,7 +20,11 @@ export 'src/exceptions/vechain_hdkey_exception.dart';
 export 'src/exceptions/vechain_keystore_exception.dart';
 export 'src/exceptions/vechain_mnemonic_exception.dart';
 export 'src/exceptions/vechain_network_exception.dart';
+export 'src/exceptions/vechain_thor_exception.dart';
 export 'src/hdkey/vechain_hdkey.dart';
 export 'src/keystore/vechain_keystore.dart';
 export 'src/mnemonic/vechain_mnemonic.dart';
 export 'src/network/vechain_network.dart';
+
+// ---- Phase 2: Thor REST client ----
+export 'src/client/vechain_thor_client.dart';
