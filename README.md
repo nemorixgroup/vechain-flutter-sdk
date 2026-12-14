@@ -50,7 +50,7 @@ in [docs-sdk/](https://github.com/nemorixgroup/VeChain-Knowledge-Base/tree/main/
 ```yaml
 # pubspec.yaml
 dependencies:
-  vechain_flutter_sdk: ^0.1.1-dev
+  vechain_flutter_sdk: ^0.1.2-dev
 ```
 
 ```bash
@@ -210,6 +210,20 @@ try {
 }
 ```
 
+```dart
+// Accounts: VET and VTHO balances as exact BigInt values in wei.
+// VeChainUnits converts them to text and back without losing a wei.
+// A VeChainRevision reads the account at a past block.
+final account = await client.accounts.getAccount(signer.address);
+print(VeChainUnits.format(account.balance)); // VET, e.g. "12.5"
+print(VeChainUnits.format(account.energy)); // VTHO
+
+final atBlock = await client.accounts.getAccount(
+  signer.address,
+  revision: VeChainRevision.number(1000000),
+);
+final code = await client.accounts.getCode(signer.address); // empty: not a contract
+```
 ## Networks
 
 | Network | Chain Tag | Node URL | Explorer |
