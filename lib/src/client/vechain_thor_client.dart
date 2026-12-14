@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:vechain_flutter_sdk/src/client/accounts/vechain_accounts_module.dart';
 import 'package:vechain_flutter_sdk/src/exceptions/vechain_thor_exception.dart';
 import 'package:vechain_flutter_sdk/src/network/vechain_network.dart';
 
@@ -96,6 +97,12 @@ class VeChainThorClient {
 
   final http.Client _httpClient;
   final bool _ownsHttpClient;
+
+  // ---- Modules ----
+
+  /// Account reads: VET and VTHO balances, contract bytecode and
+  /// storage.
+  late final VeChainAccountsModule accounts = VeChainAccountsModule(this);
 
   // ---- Requests ----
 

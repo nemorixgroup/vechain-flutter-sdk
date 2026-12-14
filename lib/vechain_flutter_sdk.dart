@@ -27,4 +27,8 @@ export 'src/mnemonic/vechain_mnemonic.dart';
 export 'src/network/vechain_network.dart';
 
 // ---- Phase 2: Thor REST client ----
+export 'src/client/accounts/vechain_account.dart';
+export 'src/client/accounts/vechain_accounts_module.dart';
+export 'src/client/vechain_revision.dart';
 export 'src/client/vechain_thor_client.dart';
+export 'src/units/vechain_units.dart';

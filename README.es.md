@@ -52,7 +52,7 @@ especificaciones oficiales) está documentada en
 ```yaml
 # pubspec.yaml
 dependencies:
-  vechain_flutter_sdk: ^0.1.1-dev
+  vechain_flutter_sdk: ^0.1.2-dev
 ```
 
 ```bash
@@ -221,6 +221,20 @@ try {
 }
 ```
 
+```dart
+// Cuentas: saldos de VET y VTHO como BigInt exactos en wei.
+// VeChainUnits los convierte a texto y de vuelta sin perder un wei.
+// Un VeChainRevision lee la cuenta en un bloque pasado.
+final account = await client.accounts.getAccount(signer.address);
+print(VeChainUnits.format(account.balance)); // VET, por ejemplo "12.5"
+print(VeChainUnits.format(account.energy)); // VTHO
+
+final atBlock = await client.accounts.getAccount(
+  signer.address,
+  revision: VeChainRevision.number(1000000),
+);
+final code = await client.accounts.getCode(signer.address); // vacío: no es un contrato
+```
 ## Redes
 
 | Red | Chain Tag | URL del nodo | Explorer |

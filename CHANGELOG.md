@@ -10,6 +10,54 @@ and closes with a consolidation release. Phase 1 runs from `0.0.1-dev`
 and closes at `0.1.0-dev`; Phase 2 starts at `0.1.1-dev` and closes at
 `0.2.0-dev`, and so on.
 
+## 0.1.2-dev
+
+Phase 2 in progress: typed account reads.
+
+### Added
+
+- `client.accounts` (`VeChainAccountsModule`) with `getAccount`,
+  `getCode` and `getStorage`, for `GET /accounts/{address}`, `/code`
+  and `/storage/{key}`
+- `VeChainAccount` with the VET `balance` and VTHO `energy` as exact
+  `BigInt` values in wei, and `hasCode`
+- `VeChainRevision` (`best`, `justified`, `finalized`, `next`, a block
+  number or a block ID), validated as the node does: numbers up to
+  `2^32 - 1` and 32-byte IDs
+- `VeChainUnits.format` and `VeChainUnits.parse`, to convert between
+  wei and decimal text (18 decimals by default)
+- 42 unit tests (with the example answer of the official `thor.yaml`
+  as a vector) and 6 integration tests against the built-in VTHO
+  contract on testnet
+- Example: `example/phase2/accounts_example.dart`
+
+### Design Decisions
+
+- Endpoints are grouped in modules (`client.accounts`), as in the
+  official SDK, so the client does not grow with every endpoint
+- Balances are `BigInt` in wei, never `double`, which cannot hold 18
+  decimals exactly; dedicated VET and VTHO value types can be added on
+  top later if needed
+- `VeChainUnits.format` follows the official SDK and ethers: a whole
+  amount ends in `.0`; `parse` rejects more fractional digits than
+  the decimals instead of rounding
+- Amounts are read as hexadecimal or decimal, the two forms the node's
+  number type accepts
+- Account reads reject `VeChainRevision.next` before sending the
+  request, because the node only allows it for simulation
+- `/storage/raw/{key}` is left out: the specification says it is not a
+  general purpose API
+- Invalid arguments (a `next` revision, a key that is not 32 bytes, a
+  block number out of range) throw `ArgumentError`, and an invalid
+  amount in `VeChainUnits.parse` throws `FormatException`, like
+  `BigInt.parse`
+
+### Status
+
+Phase 2 in progress: the base client and account reads are ready.   
+Not ready for production use.   
+Next: Blocks (`0.1.3-dev`).
+
 ## 0.1.1-dev
 
 Phase 2 starts: the base client for the REST API of a VeChainThor
